@@ -14,8 +14,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
-  [lang-only] { display: none; }
-  html[lang="en"] [lang-only="en"], html[lang="uk"] [lang-only="uk"] { display: revert; }
+  html[lang="en"] [lang-only="uk"], html[lang="uk"] [lang-only="en"] { display: none; }
   main, header, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
