@@ -23,4 +23,10 @@ wait
 : > $OUT/$L.txt; for a in $ALL; do echo "file '$L-$a.mp4'" >> $OUT/$L.txt; done
 python3 Art/trailer_sound.py $OUT/$L.wav ${ALL/#/$OUT/$L-}
 ffmpeg -y -loglevel error -f concat -i $OUT/$L.txt -i $OUT/$L.wav -c:v libx264 -preset slow -crf 20 -tune animation -pix_fmt yuv420p -movflags +faststart -af "volume=8.5dB,alimiter=limit=0.85:level=false" -c:a aac -b:a 160k -shortest $OUT/$L.mp4 </dev/null
-ls -la $OUT/$L.mp4
+# the film without sound that plays by itself in the README
+if command -v img2webp >/dev/null; then
+  PICS=$(mktemp -d); trap 'rm -rf "$PICS"' EXIT
+  ffmpeg -y -loglevel error -i $OUT/$L.mp4 -vf "fps=15,scale=880:-2:flags=lanczos" -compression_level 1 $PICS/%04d.png </dev/null
+  img2webp -loop 0 -kmin 9 -kmax 15 -lossy -q 85 -m 3 -d 67 $PICS/*.png -o $OUT/preview-$L.webp >/dev/null 2>&1
+fi
+ls -la $OUT/*$L.(mp4|webp)
