@@ -71,3 +71,7 @@ Hiding the system pointer uses a private macOS call, so the app cannot be in the
 ## Thanks
 
 To [Cat cursor](https://cat-cursor-xi.vercel.app/) for the idea. The model, the animations and the sounds here were made from scratch.
+
+## License
+
+[MIT](LICENSE). It covers the code, the model, the animations and the sounds.
