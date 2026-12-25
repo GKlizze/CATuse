@@ -1,0 +1,10 @@
+.build/
+build/
+out/
+*.blend
+*.blend1
+*.glb
+!Sources/CatCore/Resources/cat.glb
+.DS_Store
+__pycache__/
+ScreenRecording*

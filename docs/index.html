@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATuse: a cat that lives on your Mac</title>
+<meta name="description" content="A free macOS app: a cat that lives on your screen, or becomes your pointer. Paint its coat yourself.">
+<meta property="og:title" content="CATuse: a cat that lives on your Mac">
+<meta property="og:description" content="Plays, eats, sleeps in a box, purrs. Or becomes your pointer. Paint its coat yourself.">
+<meta property="og:image" content="https://gklizze.github.io/CATuse/media/poster-en.jpg">
+<link rel="icon" href="media/icon.png">
+<style>
+  :root { --paper: #e6e6e6; --card: #f6f6f6; --ink: #0d0d0d; --soft: #5c5c5c; --gold: #e5a82e; --line: #d3d3d3; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+  [lang-only] { display: none; }
+  html[lang="en"] [lang-only="en"], html[lang="uk"] [lang-only="uk"] { display: revert; }
+  main, header, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .brand img { width: 36px; height: 36px; }
+  .switch { display: flex; padding: 3px; border-radius: 99px; background: #d4d4d4; }
+  .switch button { border: 0; border-radius: 99px; background: none; padding: 7px 14px; font: 600 14px/1 inherit; font-family: inherit; color: var(--soft); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #fbfbfb; color: var(--ink); }
+  h1 { font-size: clamp(38px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.035em; margin: 34px 0 16px; text-wrap: balance; max-width: 15ch; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 20px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0; }
+  .lead { font-size: clamp(18px, 2vw, 21px); color: #333; max-width: 56ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 26px 0 36px; }
+  .go { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 99px; }
+  .go:hover { background: #efb53e; }
+  .note { color: var(--soft); font-size: 15px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .film { position: relative; border-radius: 22px; overflow: hidden; background: #cccccb; aspect-ratio: 16 / 9; box-shadow: 0 24px 60px rgb(0 0 0 / .16); }
+  .film video { display: block; width: 100%; height: 100%; }
+  .sound { position: absolute; right: 16px; top: 16px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .94); color: var(--ink); font: inherit; font-weight: 650; font-size: 15px; padding: 9px 16px; cursor: pointer; }
+  section { padding: 76px 0 0; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px 44px; }
+  .features p { color: #3a3a3a; }
+  .install { background: var(--card); border-radius: 24px; padding: clamp(22px, 4vw, 44px); margin-top: 76px; scroll-margin-top: 20px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 20px; max-width: 72ch; }
+  ol li { counter-increment: n; display: grid; grid-template-columns: 38px 1fr; gap: 14px; }
+  ol li::before { content: counter(n); width: 34px; height: 34px; border-radius: 50%; background: var(--gold); font-weight: 700; display: grid; place-items: center; }
+  code { font: 14.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: #e4e4e4; border-radius: 8px; padding: 2px 7px; }
+  .cmd { display: block; overflow-x: auto; padding: 14px 16px; margin-top: 10px; white-space: pre; }
+  .why { margin-top: 26px; color: var(--soft); font-size: 15.5px; max-width: 72ch; }
+  footer { padding: 60px 0 46px; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  @media (max-width: 560px) { h1 { margin-top: 18px; } .sound { right: 8px; top: 8px; font-size: 13px; padding: 7px 12px; } section { padding-top: 56px; } .film { border-radius: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="media/icon.png" alt="">CATuse</div>
+  <div class="switch" role="group" aria-label="Language / Мова">
+    <button type="button" data-lang="uk" aria-pressed="false">Українська</button>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+  </div>
+</header>
+
+<main>
+  <h1><span lang-only="en">A cat that lives on your Mac</span><span lang-only="uk">Кіт, що живе на вашому Маку</span></h1>
+  <p class="lead">
+    <span lang-only="en">It hunts yarn, sleeps in a cardboard box and knocks over the plant. When you like, it becomes your pointer. You can paint its coat yourself.</span>
+    <span lang-only="uk">Він полює на клубок, спить у коробці й скидає вазон. А коли захочете, стане вашим курсором. Хутро можна розфарбувати власноруч.</span>
+  </p>
+  <div class="actions">
+    <a class="go" href="https://github.com/GKlizze/CATuse/releases/latest/download/CATuse.dmg"><span lang-only="en">Download for Mac</span><span lang-only="uk">Завантажити для Mac</span></a>
+    <span class="note"><span lang-only="en">Free. macOS 14 or later, Apple Silicon and Intel. <a href="#install">How to install</a></span><span lang-only="uk">Безкоштовно. macOS 14 або новіша, Apple Silicon та Intel. <a href="#install">Як встановити</a></span></span>
+  </div>
+
+  <div class="film">
+    <video id="film" muted loop playsinline preload="metadata"></video>
+    <button class="sound" id="sound" type="button"></button>
+  </div>
+
+  <section>
+    <h2><span lang-only="en">What it can do</span><span lang-only="uk">Що він уміє</span></h2>
+    <div class="features">
+      <div><h3><span lang-only="en">Lives its own life</span><span lang-only="uk">Живе своїм життям</span></h3>
+        <p><span lang-only="en">Walks around, plays with the yarn and the toy mouse, eats, washes, naps. It runs after your pointer only when it feels like it.</span><span lang-only="uk">Гуляє, грається клубком і мишкою, їсть, вмивається, дрімає. За курсором біжить, лише коли схоче.</span></p></div>
+      <div><h3><span lang-only="en">Or becomes the pointer</span><span lang-only="uk">Або стає курсором</span></h3>
+        <p><span lang-only="en">Runs with your mouse, swats when you click, drags with you, curls up when you scroll, meows when you change the volume.</span><span lang-only="uk">Бігає за мишею, б’є лапою на кліку, тягне разом із вами, згортається під час прокрутки й нявкає, коли змінюєте гучність.</span></p></div>
+      <div><h3><span lang-only="en">Wears what you paint</span><span lang-only="uk">Носить те, що ви намалюєте</span></h3>
+        <p><span lang-only="en">Paint right on the 3D cat in 18 natural fur colors, pick the eyes, or start from one of eight coats.</span><span lang-only="uk">Малюйте просто по 3D-коту 18 природними барвами хутра, обирайте очі або почніть з однієї з восьми заготовок.</span></p></div>
+      <div><h3><span lang-only="en">Has things to play with</span><span lang-only="uk">Має свої речі</span></h3>
+        <p><span lang-only="en">Yarn, a clockwork mouse, a bowl, a box, a scratching post and a plant. Drag them, throw them, fill the bowl with a click.</span><span lang-only="uk">Клубок, заводна мишка, миска, коробка, дряпка й вазон. Їх можна тягати й кидати, а миску наповнити кліком.</span></p></div>
+      <div><h3><span lang-only="en">Moves like a cat</span><span lang-only="uk">Рухається як кіт</span></h3>
+        <p><span lang-only="en">A 3D model with 34 bones, motion matching and procedural animation. See every action and every bone in the Mechanics tab.</span><span lang-only="uk">3D-модель із 34 кістками, Motion Matching і процедурна анімація. Кожну дію й кожну кістку видно у вкладці «Механіка».</span></p></div>
+      <div><h3><span lang-only="en">Keeps to itself</span><span lang-only="uk">Не лізе у ваші справи</span></h3>
+        <p><span lang-only="en">Asks for no permissions, uses no network, collects nothing. It stays silent while your microphone is on.</span><span lang-only="uk">Не просить дозволів, не ходить у мережу, нічого не збирає. Мовчить, поки ввімкнено мікрофон.</span></p></div>
+    </div>
+  </section>
+
+  <div class="install" id="install">
+    <h2><span lang-only="en">How to install</span><span lang-only="uk">Як встановити</span></h2>
+    <ol lang-only="en" id="steps-en">
+      <li><div>Download <a href="https://github.com/GKlizze/CATuse/releases/latest/download/CATuse.dmg">CATuse.dmg</a>, open it and drag the cat onto <b>Applications</b>.</div></li>
+      <li><div>Open CATuse. macOS says it cannot check the app. Click <b>Done</b>.</div></li>
+      <li><div>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down to <b>Security</b> and click <b>Open Anyway</b> next to CATuse. Confirm with your password or Touch ID.</div></li>
+      <li><div>The cat walks in. Its icon sits in the menu bar; the same menu opens with a right click on the cat.</div></li>
+    </ol>
+    <ol lang-only="uk" id="steps-uk">
+      <li><div>Завантажте <a href="https://github.com/GKlizze/CATuse/releases/latest/download/CATuse.dmg">CATuse.dmg</a>, відкрийте його й перетягніть кота на теку <b>Applications</b> (Програми).</div></li>
+      <li><div>Відкрийте CATuse. macOS скаже, що не може перевірити програму. Натисніть <b>Готово</b>.</div></li>
+      <li><div>Відкрийте <b>Системні параметри → Приватність і безпека</b>, прокрутіть до розділу <b>Безпека</b> й натисніть <b>Усе одно відкрити</b> біля CATuse. Підтвердьте паролем або Touch ID.</div></li>
+      <li><div>Кіт прийшов. Його значок – у рядку меню; те саме меню відкриває правий клік на коті.</div></li>
+    </ol>
+    <p class="why">
+      <span lang-only="en">Why the extra step? The app has no paid Apple signature, so macOS asks you to decide once. The source code is open: you can read it or build the app yourself. The same with one command in Terminal:</span>
+      <span lang-only="uk">Навіщо зайвий крок? Програма не має платного підпису Apple, тому macOS один раз питає вас. Код відкритий: його можна прочитати або зібрати програму самостійно. Те саме однією командою в Терміналі:</span>
+      <code class="cmd">xattr -dr com.apple.quarantine /Applications/CATuse.app</code>
+    </p>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/GKlizze/CATuse">GitHub</a>
+  <span><span lang-only="en">Inspired by <a href="https://cat-cursor-xi.vercel.app/">Cat cursor</a>. Model, animations and sounds were made from scratch.</span><span lang-only="uk">Натхненник – <a href="https://cat-cursor-xi.vercel.app/">Cat cursor</a>. Модель, анімації та звуки зроблено з нуля.</span></span>
+</footer>
+
+<script>
+  const film = document.getElementById('film'), sound = document.getElementById('sound'), root = document.documentElement
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const words = { en: { on: 'Sound on', off: 'Sound off', title: 'CATuse: a cat that lives on your Mac', film: 'Trailer: the cat plays, becomes the pointer, gets painted and shows its bones' },
+                  uk: { on: 'Увімкнути звук', off: 'Вимкнути звук', title: 'CATuse: кіт, що живе на вашому Маку', film: 'Трейлер: кіт грається, стає курсором, його розфарбовують і показують кістки' } }
+  let lang = 'en'
+  function label() { sound.textContent = film.muted ? words[lang].on : words[lang].off }
+  function speak(l, keep) {
+    lang = l; root.lang = l; document.title = words[l].title; film.setAttribute('aria-label', words[l].film)
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === l)
+    const at = film.currentTime
+    film.poster = `media/poster-${l}.jpg`; film.src = `media/trailer-${l}.mp4`
+    if (at) film.addEventListener('loadedmetadata', () => { film.currentTime = at }, { once: true })
+    if (calm) film.controls = true; else film.play().catch(() => { film.controls = true })
+    label()
+    if (keep) try { localStorage.setItem('lang', l) } catch {}
+  }
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => speak(b.dataset.lang, true))
+  // with the sound on the film starts again, so that nothing is missed
+  sound.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) film.currentTime = 0; film.play().catch(() => {}); label() })
+  let kept; try { kept = localStorage.getItem('lang') } catch {}
+  const asked = new URLSearchParams(location.search).get('lang')
+  speak([asked, kept].find(l => l === 'uk' || l === 'en') ?? (navigator.language?.startsWith('uk') ? 'uk' : 'en'))
+</script>
+</body>
+</html>
